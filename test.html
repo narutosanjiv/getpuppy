@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puppies & Dogs for Sale at Best Prices | Get Puppy India</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* Custom Swiper Adjustments */
+        .swiper-wrapper {
+            display: flex;
+        }
+
+        .swiper-slide {
+            flex-shrink: 0;
+        }
+
+        /* Next.js Image fix for pure HTML */
+        .pet-card-image img,
+        .breed-image,
+        .banner-image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Sticky Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+        }
+
+        .mobile-menu.active {
+            display: block;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: white;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body class="antialiased text-[#00171F]">
+
+    <header class="py-4">
+        <nav class="container mx-auto flex items-center justify-between px-4">
+            <button class="lg:hidden" onclick="toggleMenu()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="4" x2="20" y1="12" y2="12"></line>
+                    <line x1="4" x2="20" y1="6" y2="6"></line>
+                    <line x1="4" x2="20" y1="18" y2="18"></line>
+                </svg>
+            </button>
+
+            <a class="brand" href="/">
+                <img src="https://res.cloudinary.com/drykz8auv/image/upload/v1737204239/logo_82c7ed801a.webp"
+                    alt="Get Puppy" class="h-10">
+            </a>
+
+            <div class="hidden lg:flex gap-8 font-medium">
+                <a href="#" class="hover:text-[#F87315]">Home</a>
+                <a href="#" class="hover:text-[#F87315]">All Puppies</a>
+                <a href="#" class="hover:text-[#F87315]">Puppy Breeds</a>
+                <a href="#" class="hover:text-[#F87315]">Sell Puppy</a>
+                <a href="#" class="hover:text-[#F87315]">Blog</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <div class="hidden md:flex relative border rounded-full px-4 py-2 bg-gray-50">
+                    <input type="text" placeholder="Search puppies here..."
+                        class="bg-transparent outline-none text-sm w-64">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" class="text-gray-400">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.3-4.3"></path>
+                    </svg>
+                </div>
+                <div class="flex items-center gap-1 cursor-pointer">
+                    <span class="text-sm font-semibold">Delhi NCR</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m6 9 6 6 6-6"></path>
+                    </svg>
+                </div>
+                <button class="bg-black text-white px-4 py-2 rounded-full text-sm font-medium">Login</button>
+            </div>
+        </nav>
+
+        <div id="mobileMenu" class="mobile-menu lg:hidden">
+            <ul class="space-y-4 font-medium">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">All Puppies</a></li>
+                <li><a href="#">Sell Puppy</a></li>
+                <li><a href="#">Blog</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <section class="relative bg-[#FFFBE6] py-16 overflow-hidden">
+            <div class="container mx-auto px-4 flex flex-col-reverse md:flex-row items-center relative z-10">
+                <div class="md:w-1/2 space-y-6 text-center md:text-left">
+                    <div
+                        class="inline-block bg-white px-4 py-1 rounded-full text-sm font-semibold text-[#F87315] shadow-sm">
+                        Wide range of puppies</div>
+                    <h1 class="text-4xl md:text-6xl font-bold leading-tight">Bring your Puppy friend home today</h1>
+                    <p class="text-lg text-gray-600">Find a happy partner for you</p>
+                    <a href="#"
+                        class="inline-block bg-[#F87315] text-white px-8 py-3 rounded-full font-bold hover:bg-[#e06510] transition">Explore
+                        Puppies</a>
+                </div>
+                <div class="md:w-1/2 relative">
+                    <img src="https://www.pngall.com/wp-content/uploads/4/Labrador-Retriever-Puppy-PNG-Free-Image.png"
+                        alt="Happy Dog" class="w-full max-w-lg mx-auto">
+                </div>
+            </div>
+            <img src="https://goodfurs.in/images/banner-overlay.png"
+                class="absolute top-0 left-0 w-full h-full object-cover opacity-10 -z-0">
+        </section>
+
+        <section class="py-16">
+            <div class="container mx-auto px-4">
+                <div class="flex justify-between items-end mb-8">
+                    <h2 class="text-3xl font-bold">Find your Perfect Pet</h2>
+                    <div class="flex gap-2">
+                        <button class="swiper-prev-breed p-2 rounded-full border hover:bg-gray-100">←</button>
+                        <button class="swiper-next-breed p-2 rounded-full border hover:bg-gray-100">→</button>
+                    </div>
+                </div>
+
+                <div class="swiper breedSwiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide text-center cursor-pointer group">
+                            <div
+                                class="w-40 h-40 mx-auto rounded-full overflow-hidden border-4 border-transparent group-hover:border-[#F87315] transition">
+                                <img src="https://res.cloudinary.com/drykz8auv/image/upload/v1756022323/labordar_baaf52de03.png"
+                                    class="w-full h-full object-cover">
+                            </div>
+                            <h3 class="mt-4 font-bold text-lg">Labrador</h3>
+                        </div>
+                        <div class="swiper-slide text-center cursor-pointer group">
+                            <div
+                                class="w-40 h-40 mx-auto rounded-full overflow-hidden border-4 border-transparent group-hover:border-[#F87315] transition">
+                                <img src="https://res.cloudinary.com/drykz8auv/image/upload/v1760881677/Beagle_Dog_PNG_633d05cc5c.png"
+                                    class="w-full h-full object-cover">
+                            </div>
+                            <h3 class="mt-4 font-bold text-lg">Beagle</h3>
+                        </div>
+                        <div class="swiper-slide text-center cursor-pointer group">
+                            <div
+                                class="w-40 h-40 mx-auto rounded-full overflow-hidden border-4 border-transparent group-hover:border-[#F87315] transition">
+                                <img src="https://res.cloudinary.com/drykz8auv/image/upload/v1760887406/R_1_79eda0943b.png"
+                                    class="w-full h-full object-cover">
+                            </div>
+                            <h3 class="mt-4 font-bold text-lg">German Shepherd</h3>
+                        </div>
+                        <div class="swiper-slide text-center cursor-pointer group">
+                            <div
+                                class="w-40 h-40 mx-auto rounded-full overflow-hidden border-4 border-transparent group-hover:border-[#F87315] transition">
+                                <img src="https://res.cloudinary.com/drykz8auv/image/upload/v1760888044/Golden_Retriever_Puppy_PNG_Free_Image_deaeeaa569.png"
+                                    class="w-full h-full object-cover">
+                            </div>
+                            <h3 class="mt-4 font-bold text-lg">Golden Retriever</h3>
+                        </div>
+                        <div class="swiper-slide text-center cursor-pointer group">
+                            <div
+                                class="w-40 h-40 mx-auto rounded-full overflow-hidden border-4 border-transparent group-hover:border-[#F87315] transition">
+                                <img src="https://res.cloudinary.com/drykz8auv/image/upload/v1760890295/husky_PNG_20_deb4649c05.png"
+                                    class="w-full h-full object-cover">
+                            </div>
+                            <h3 class="mt-4 font-bold text-lg">Husky</h3>
+                        </div>
+                        <div class="swiper-slide text-center cursor-pointer group">
+                            <div
+                                class="w-40 h-40 mx-auto rounded-full overflow-hidden border-4 border-transparent group-hover:border-[#F87315] transition">
+                                <img src="https://res.cloudinary.com/drykz8auv/image/upload/v1760889028/R_3_9e389fe452.png"
+                                    class="w-full h-full object-cover">
+                            </div>
+                            <h3 class="mt-4 font-bold text-lg">Shih-Tzu</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 bg-[#FCF0E8]">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-3xl font-bold mb-8">Explore our best Puppies</h2>
+
+                <div class="flex flex-wrap justify-center gap-4 mb-10">
+                    <button
+                        class="px-6 py-2 rounded-full border border-gray-300 hover:bg-[#00171F] hover:text-white transition">Small
+                        Dogs</button>
+                    <button
+                        class="px-6 py-2 rounded-full border border-gray-300 hover:bg-[#00171F] hover:text-white transition">Training
+                        Dogs</button>
+                    <button
+                        class="px-6 py-2 rounded-full border border-gray-300 hover:bg-[#00171F] hover:text-white transition">Medium
+                        Breed</button>
+                    <button class="px-6 py-2 rounded-full bg-[#00171F] text-white">Large Breeds</button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    <div class="bg-white rounded-xl overflow-hidden border border-gray-200 hover:shadow-lg transition">
+                        <div class="relative h-64">
+                            <img src="https://res.cloudinary.com/drykz8auv/image/upload/v1762495373/Whats_App_Image_2025_11_07_at_11_29_15_AM_c6d07aa555.jpg"
+                                class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-4 text-left">
+                            <div class="flex justify-between items-center mb-1">
+                                <h3 class="text-xl font-bold">SWEETIE</h3>
+                                <span class="text-[#F87315] font-bold">₹22,000</span>
+                            </div>
+                            <p class="text-gray-500 text-sm mb-3">Golden Retriever • Female • 8 weeks</p>
+                            <div class="flex gap-2 text-xs mb-3">
+                                <span class="bg-green-50 text-green-700 px-2 py-1 rounded">Purebred</span>
+                                <span class="bg-blue-50 text-blue-700 px-2 py-1 rounded">Health Cert</span>
+                            </div>
+                            <div class="text-gray-400 text-xs flex items-center gap-1">📍 Delhi NCR</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl overflow-hidden border border-gray-200 hover:shadow-lg transition">
+                        <div class="relative h-64">
+                            <img src="https://res.cloudinary.com/drykz8auv/image/upload/v1762318881/Whats_App_Image_2025_11_05_at_10_20_20_AM_97cb767a44.jpg"
+                                class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-4 text-left">
+                            <div class="flex justify-between items-center mb-1">
+                                <h3 class="text-xl font-bold">Sky</h3>
+                                <span class="text-[#F87315] font-bold">₹32,000</span>
+                            </div>
+                            <p class="text-gray-500 text-sm mb-3">American Pitbull • Male • 8 weeks</p>
+                            <div class="flex gap-2 text-xs mb-3">
+                                <span class="bg-green-50 text-green-700 px-2 py-1 rounded">Purebred</span>
+                            </div>
+                            <div class="text-gray-400 text-xs flex items-center gap-1">📍 Delhi NCR</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl overflow-hidden border border-gray-200 hover:shadow-lg transition">
+                        <div class="relative h-64">
+                            <img src="https://res.cloudinary.com/drykz8auv/image/upload/v1737356225/IMG_20241010_WA_0163_1756b33b8f.jpg"
+                                class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-4 text-left">
+                            <div class="flex justify-between items-center mb-1">
+                                <h3 class="text-xl font-bold">Leo</h3>
+                                <span class="text-[#F87315] font-bold">₹40,000</span>
+                            </div>
+                            <p class="text-gray-500 text-sm mb-3">German Shepherd • Male • 7 weeks</p>
+                            <div class="flex gap-2 text-xs mb-3">
+                                <span class="bg-green-50 text-green-700 px-2 py-1 rounded">Purebred</span>
+                                <span class="bg-blue-50 text-blue-700 px-2 py-1 rounded">Health Cert</span>
+                            </div>
+                            <div class="text-gray-400 text-xs flex items-center gap-1">📍 Available in 3 Cities</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl overflow-hidden border border-gray-200 hover:shadow-lg transition">
+                        <div class="relative h-64">
+                            <img src="https://res.cloudinary.com/drykz8auv/image/upload/v1737356225/IMG_20241101_WA_0079_3fe9d88ff5.jpg"
+                                class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-4 text-left">
+                            <div class="flex justify-between items-center mb-1">
+                                <h3 class="text-xl font-bold">Pippa</h3>
+                                <span class="text-[#F87315] font-bold">₹40,000</span>
+                            </div>
+                            <p class="text-gray-500 text-sm mb-3">German Shepherd • Male • 7 weeks</p>
+                            <div class="flex gap-2 text-xs mb-3">
+                                <span class="bg-green-50 text-green-700 px-2 py-1 rounded">Purebred</span>
+                            </div>
+                            <div class="text-gray-400 text-xs flex items-center gap-1">📍 Available in 3 Cities</div>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#"
+                    class="inline-flex items-center gap-2 mt-10 bg-[#F87315] text-white px-8 py-3 rounded-full font-bold hover:bg-[#e06510] transition">
+                    Browse & Buy <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14"></path>
+                        <path d="m12 5 7 7-7 7"></path>
+                    </svg>
+                </a>
+            </div>
+        </section>
+
+        <section class="py-16">
+            <div class="container mx-auto px-4">
+                <div class="grid md:grid-cols-2 items-center gap-10">
+                    <div>
+                        <img src="https://goodfurs.in/images/brand-pet.png" class="w-3/4 mx-auto md:w-full">
+                    </div>
+                    <div>
+                        <h5 class="text-[#F87315] font-bold uppercase mb-2">All Getpuppy Benefits</h5>
+                        <p class="text-gray-600 mb-8">At Get Puppy, we believe that every puppy deserves a loving home.
+                            We carefully verify breeders, ensure every puppy is healthy and vaccinated, and provide
+                            complete guidance from selection to delivery.</p>
+
+                        <div class="grid sm:grid-cols-2 gap-6">
+                            <div class="flex gap-4">
+                                <div
+                                    class="w-10 h-10 bg-[#FCF0E8] rounded-full flex items-center justify-center text-[#F87315]">
+                                    ✓</div>
+                                <div>
+                                    <h4 class="font-bold">Healthy & Vaccinated</h4>
+                                    <p class="text-sm text-gray-500">All puppies fully vaccinated.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div
+                                    class="w-10 h-10 bg-[#FCF0E8] rounded-full flex items-center justify-center text-[#F87315]">
+                                    ✓</div>
+                                <div>
+                                    <h4 class="font-bold">Purebred Certification</h4>
+                                    <p class="text-sm text-gray-500">Certificates with every puppy.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div
+                                    class="w-10 h-10 bg-[#FCF0E8] rounded-full flex items-center justify-center text-[#F87315]">
+                                    ✓</div>
+                                <div>
+                                    <h4 class="font-bold">Free Vet Assistance</h4>
+                                    <p class="text-sm text-gray-500">3 months free support.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div
+                                    class="w-10 h-10 bg-[#FCF0E8] rounded-full flex items-center justify-center text-[#F87315]">
+                                    ✓</div>
+                                <div>
+                                    <h4 class="font-bold">Health Assurance</h4>
+                                    <p class="text-sm text-gray-500">Puppies come with health certs.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 bg-white border-t border-gray-100">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold mb-8">Explore Puppies by Location</h2>
+                <div class="swiper locationSwiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide text-center bg-gray-50 rounded-xl p-4 border border-gray-200">
+                            <img src="https://res.cloudinary.com/drykz8auv/image/upload/v1737400060/11_fc861fa577.jpg"
+                                class="w-12 h-12 rounded-full mx-auto object-cover mb-2">
+                            <h5 class="font-medium">Delhi NCR</h5>
+                        </div>
+                        <div class="swiper-slide text-center bg-gray-50 rounded-xl p-4 border border-gray-200">
+                            <img src="https://res.cloudinary.com/drykz8auv/image/upload/v1737399997/Mumbai_Aug_2018_43397784544_1_f50d5285be.webp"
+                                class="w-12 h-12 rounded-full mx-auto object-cover mb-2">
+                            <h5 class="font-medium">Mumbai</h5>
+                        </div>
+                        <div class="swiper-slide text-center bg-gray-50 rounded-xl p-4 border border-gray-200">
+                            <img src="https://res.cloudinary.com/drykz8auv/image/upload/v1737399785/Getty_Images_536116268_5b5d74e846e0fb0050adcf3b_18e04f4b7c.jpg"
+                                class="w-12 h-12 rounded-full mx-auto object-cover mb-2">
+                            <h5 class="font-medium">Bangalore</h5>
+                        </div>
+                        <div class="swiper-slide text-center bg-gray-50 rounded-xl p-4 border border-gray-200">
+                            <img src="https://res.cloudinary.com/drykz8auv/image/upload/v1737399922/places_to_visit_e1e402f20a.jpg"
+                                class="w-12 h-12 rounded-full mx-auto object-cover mb-2">
+                            <h5 class="font-medium">Hyderabad</h5>
+                        </div>
+                        <div class="swiper-slide text-center bg-gray-50 rounded-xl p-4 border border-gray-200">
+                            <img src="https://res.cloudinary.com/drykz8auv/image/upload/v1737400132/hotel_facade_7eda8291e2.jpg"
+                                class="w-12 h-12 rounded-full mx-auto object-cover mb-2">
+                            <h5 class="font-medium">Pune</h5>
+                        </div>
+                        <div class="swiper-slide text-center bg-gray-50 rounded-xl p-4 border border-gray-200">
+                            <img src="https://res.cloudinary.com/drykz8auv/image/upload/v1737399849/places_vist_in_Chennai_600_77a38be9b3.jpg"
+                                class="w-12 h-12 rounded-full mx-auto object-cover mb-2">
+                            <h5 class="font-medium">Chennai</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4 max-w-4xl">
+                <h2 class="text-3xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
+                <div class="space-y-4">
+                    <div class="border rounded-lg p-4 cursor-pointer hover:bg-gray-50"
+                        onclick="this.querySelector('.ans').classList.toggle('hidden')">
+                        <div class="flex justify-between font-bold">Where can I find puppies near me? <span>+</span>
+                        </div>
+                        <div class="ans hidden mt-2 text-gray-600 text-sm">You can find puppies and dogs for sale near
+                            you through our platform, Get Puppy. We offer a wide variety of breeds in major cities.
+                        </div>
+                    </div>
+                    <div class="border rounded-lg p-4 cursor-pointer hover:bg-gray-50"
+                        onclick="this.querySelector('.ans').classList.toggle('hidden')">
+                        <div class="flex justify-between font-bold">Are the puppies vaccinated? <span>+</span></div>
+                        <div class="ans hidden mt-2 text-gray-600 text-sm">Yes, all puppies listed on our platform come
+                            with vaccination records and a health certificate.</div>
+                    </div>
+                    <div class="border rounded-lg p-4 cursor-pointer hover:bg-gray-50"
+                        onclick="this.querySelector('.ans').classList.toggle('hidden')">
+                        <div class="flex justify-between font-bold">Do you offer delivery? <span>+</span></div>
+                        <div class="ans hidden mt-2 text-gray-600 text-sm">Yes, we provide safe and secure pet
+                            transportation services across India.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-[#F87315] text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-1">
+                    <img src="https://goodfurs.in/images/logo-white.png" class="h-12 mb-4 brightness-0 invert">
+                    <p class="text-sm opacity-90">Find Your Perfect Furry Companion in India.</p>
+                    <div class="mt-6 font-bold">
+                        <p>+91 8779692292</p>
+                        <p class="text-sm font-normal">09:00 - 16:00 H</p>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-4">Shop by Breed</h3>
+                    <ul class="space-y-2 text-sm opacity-90">
+                        <li><a href="#" class="hover:underline">German Shepherd</a></li>
+                        <li><a href="#" class="hover:underline">Golden Retriever</a></li>
+                        <li><a href="#" class="hover:underline">Shih-Tzu</a></li>
+                        <li><a href="#" class="hover:underline">Siberian Husky</a></li>
+                        <li><a href="#" class="hover:underline">Labrador</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-4">Quick Links</h3>
+                    <ul class="space-y-2 text-sm opacity-90">
+                        <li><a href="#" class="hover:underline">About us</a></li>
+                        <li><a href="#" class="hover:underline">Blogs</a></li>
+                        <li><a href="#" class="hover:underline">How to Sell?</a></li>
+                        <li><a href="#" class="hover:underline">How to Buy?</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div
+                class="border-t border-white/20 mt-10 pt-6 flex flex-col md:flex-row justify-between text-sm opacity-80">
+                <p>Copyright © 2026 All rights reserved.</p>
+                <div class="flex gap-4">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Use</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/918779692292" target="_blank"
+        class="fixed bottom-4 right-4 bg-green-500 text-white p-3 rounded-full shadow-lg hover:bg-green-600 transition z-50">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path
+                d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.017-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
+        </svg>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        // Toggle Mobile Menu
+        function toggleMenu() {
+            document.getElementById('mobileMenu').classList.toggle('active');
+        }
+
+        // Initialize Breed Slider
+        new Swiper(".breedSwiper", {
+            slidesPerView: 2,
+            spaceBetween: 20,
+            navigation: {
+                nextEl: ".swiper-next-breed",
+                prevEl: ".swiper-prev-breed",
+            },
+            breakpoints: {
+                640: { slidesPerView: 3 },
+                768: { slidesPerView: 4 },
+                1024: { slidesPerView: 6 },
+            },
+        });
+
+        // Initialize Location Slider
+        new Swiper(".locationSwiper", {
+            slidesPerView: 2,
+            spaceBetween: 15,
+            breakpoints: {
+                640: { slidesPerView: 4 },
+                768: { slidesPerView: 5 },
+                1024: { slidesPerView: 7 },
+            },
+        });
+    </script>
+</body>
+
+</html>
