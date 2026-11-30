@@ -2240,7 +2240,7 @@
           `I'm interested in: ${breed}.`,
           message ? `My question: ${message}` : ""
         ].filter(Boolean).join("\n");
-        window.open(`https://wa.me/917057190606?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+        window.location.href = `https://wa.me/917057190606?text=${encodeURIComponent(text)}`;
       });
     </script>
   </body>
