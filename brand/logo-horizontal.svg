@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" width="800" height="200">
+  <g transform="translate(0,0)">
+    <rect x="0" y="0" width="200" height="200" rx="46" fill="#0F5257"/>
+    <path d="M52 62 C30 66 24 104 34 128 C40 142 58 140 62 124 C66 106 70 80 70 66 Z" fill="#F28C28"/>
+    <path d="M148 62 C170 66 176 104 166 128 C160 142 142 140 138 124 C134 106 130 80 130 66 Z" fill="#F28C28"/>
+    <path d="M100 48 C130 48 146 70 146 100 C146 134 126 160 100 160 C74 160 54 134 54 100 C54 70 70 48 100 48 Z" fill="#FFF8EF"/>
+    <circle cx="83" cy="98" r="7" fill="#1F2A2E"/><circle cx="117" cy="98" r="7" fill="#1F2A2E"/>
+    <circle cx="85.5" cy="95.5" r="2.2" fill="#FFF8EF"/><circle cx="119.5" cy="95.5" r="2.2" fill="#FFF8EF"/>
+    <ellipse cx="100" cy="130" rx="22" ry="17" fill="#F4E6D4"/>
+    <path d="M90 120 C90 114 110 114 110 120 C110 126 104 130 100 130 C96 130 90 126 90 120 Z" fill="#1F2A2E"/>
+    <path d="M100 130 L100 136 M92 138 C96 142 104 142 108 138" stroke="#1F2A2E" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M100 172 C100 172 88 164 88 157 C88 152 94 150 100 155 C106 150 112 152 112 157 C112 164 100 172 100 172 Z" fill="#F28C28"/>
+  </g>
+  <text x="232" y="112" font-family="Poppins" font-weight="700" font-size="72" fill="#0F5257" letter-spacing="-1">GetYour<tspan fill="#F28C28">Puppy</tspan></text>
+  <text x="236" y="158" font-family="Poppins" font-weight="500" font-size="24" fill="#1F2A2E" letter-spacing="4">HEALTHY · HAPPY · HOME-RAISED</text>
+</svg>

@@ -1,521 +1,2247 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Puppies & Dogs for Sale at Best Prices | Get Puppy India</title>
-
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
-
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff8ef">
+    <meta name="description" content="GetYourPuppy helps you explore breeds, ask thoughtful questions and take the next step towards puppy parenthood at your own pace.">
+    <title>GetYourPuppy — Find your kind of wonderful</title>
+    <link rel="icon" type="image/png" href="brand/favicon-32.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body {
-            font-family: 'Outfit', sans-serif;
+      :root {
+        color-scheme: light;
+        --teal: #0f5257;
+        --deep-teal: #0a3d41;
+        --saffron: #f28c28;
+        --cream: #fff8ef;
+        --sand: #f4e6d4;
+        --ink: #1f2a2e;
+        --muted: #5b6b70;
+        --white: #fff;
+        --line: rgba(15, 82, 87, .14);
+        --font-body: "DM Sans", sans-serif;
+        --font-display: "Manrope", sans-serif;
+        --shadow: 0 24px 70px rgba(10, 61, 65, .12);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 92px;
+      }
+
+      body {
+        margin: 0;
+        background: var(--cream);
+        color: var(--ink);
+        font-family: var(--font-body);
+        font-size: 16px;
+        line-height: 1.65;
+      }
+
+      img,
+      svg {
+        display: block;
+        max-width: 100%;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+
+      button,
+      a,
+      input,
+      select,
+      textarea {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--saffron);
+        outline-offset: 3px;
+      }
+
+      .container {
+        width: min(1160px, calc(100% - 48px));
+        margin-inline: auto;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0 0 16px;
+        color: var(--teal);
+        font-size: .75rem;
+        font-weight: 800;
+        letter-spacing: .13em;
+        line-height: 1.4;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        width: 22px;
+        height: 2px;
+        background: var(--saffron);
+        content: "";
+      }
+
+      .section-heading {
+        max-width: 700px;
+        margin: 0;
+        color: var(--deep-teal);
+        font-family: var(--font-display);
+        font-size: clamp(2.1rem, 4vw, 3.5rem);
+        font-weight: 800;
+        letter-spacing: -.055em;
+        line-height: 1.12;
+      }
+
+      .section-copy {
+        max-width: 620px;
+        margin: 18px 0 0;
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+
+      .section-pad {
+        padding-block: 104px;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 54px;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 13px 22px;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        background: var(--saffron);
+        color: var(--deep-teal);
+        cursor: pointer;
+        font-size: .94rem;
+        font-weight: 800;
+        line-height: 1.2;
+        transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(242, 140, 40, .25);
+        background: #f6a044;
+      }
+
+      .button--light {
+        background: var(--white);
+      }
+
+      .button--light:hover {
+        background: #fff3e3;
+      }
+
+      .button--outline {
+        border-color: var(--line);
+        background: transparent;
+        color: var(--teal);
+      }
+
+      .button--outline:hover {
+        background: rgba(15, 82, 87, .06);
+        box-shadow: none;
+      }
+
+      .button svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .topline {
+        padding: 8px 16px;
+        background: var(--deep-teal);
+        color: var(--white);
+        font-size: .79rem;
+        text-align: center;
+      }
+
+      .topline a {
+        color: #ffd39e;
+        font-weight: 700;
+      }
+
+      .site-header {
+        position: sticky;
+        z-index: 20;
+        top: 0;
+        border-bottom: 1px solid rgba(15, 82, 87, .08);
+        background: rgba(255, 248, 239, .94);
+        backdrop-filter: blur(16px);
+      }
+
+      .nav-wrap {
+        display: flex;
+        min-height: 82px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 28px;
+      }
+
+      .brand {
+        width: 188px;
+        flex: 0 0 auto;
+      }
+
+      .brand img {
+        width: 100%;
+        height: auto;
+      }
+
+      .main-nav {
+        display: flex;
+        align-items: center;
+        gap: clamp(16px, 2.4vw, 32px);
+        color: #39494c;
+        font-size: .9rem;
+        font-weight: 700;
+      }
+
+      .main-nav a {
+        transition: color .18s ease;
+      }
+
+      .main-nav a:hover {
+        color: var(--saffron);
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .nav-actions .button {
+        min-height: 45px;
+        padding: 10px 17px;
+        font-size: .86rem;
+      }
+
+      .menu-toggle {
+        display: none;
+        width: 44px;
+        height: 44px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: var(--white);
+        color: var(--teal);
+        cursor: pointer;
+      }
+
+      .menu-toggle svg {
+        width: 21px;
+        height: 21px;
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: 76px 0 84px;
+        background:
+          radial-gradient(ellipse at 74% 40%, rgba(244, 230, 212, .72), transparent 34%),
+          var(--cream);
+      }
+
+      .hero::after {
+        position: absolute;
+        right: -130px;
+        bottom: -240px;
+        width: 460px;
+        height: 460px;
+        border: 1px solid rgba(15, 82, 87, .1);
+        border-radius: 50%;
+        content: "";
+        pointer-events: none;
+      }
+
+      .hero-grid {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        align-items: center;
+        grid-template-columns: 1.03fr .97fr;
+        gap: 42px;
+      }
+
+      .hero-copy {
+        max-width: 610px;
+        padding-bottom: 12px;
+      }
+
+      .hero h1 {
+        margin: 0;
+        color: var(--deep-teal);
+        font-family: var(--font-display);
+        font-size: clamp(3.2rem, 6vw, 5.65rem);
+        font-weight: 800;
+        letter-spacing: -.075em;
+        line-height: .99;
+      }
+
+      .hero h1 span {
+        color: var(--saffron);
+      }
+
+      .hero-copy > p:not(.eyebrow) {
+        max-width: 520px;
+        margin: 24px 0 28px;
+        color: var(--muted);
+        font-size: clamp(1.05rem, 1.7vw, 1.18rem);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .hero-note {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin: 24px 0 0;
+        color: var(--muted);
+        font-size: .84rem;
+      }
+
+      .hero-note svg {
+        width: 18px;
+        height: 18px;
+        color: var(--teal);
+      }
+
+      .hero-art {
+        position: relative;
+        min-height: 440px;
+      }
+
+      .hero-art::before {
+        position: absolute;
+        top: 7%;
+        right: 3%;
+        width: min(410px, 90%);
+        aspect-ratio: 1;
+        border-radius: 48% 52% 47% 53% / 49% 42% 58% 51%;
+        background: var(--sand);
+        content: "";
+        transform: rotate(-8deg);
+      }
+
+      .hero-art::after {
+        position: absolute;
+        top: 1%;
+        right: 9%;
+        width: 70px;
+        height: 70px;
+        border: 1px solid rgba(15, 82, 87, .18);
+        border-radius: 50%;
+        content: "";
+      }
+
+      .puppy-art {
+        position: absolute;
+        z-index: 1;
+        top: 2%;
+        right: 0;
+        width: 100%;
+        height: 420px;
+        filter: drop-shadow(0 22px 20px rgba(10, 61, 65, .12));
+      }
+
+      .hero-sticker {
+        position: absolute;
+        z-index: 2;
+        right: 0;
+        bottom: 24px;
+        display: grid;
+        width: 112px;
+        height: 112px;
+        align-content: center;
+        border: 7px solid var(--cream);
+        border-radius: 50%;
+        background: var(--saffron);
+        color: var(--deep-teal);
+        font-family: var(--font-display);
+        font-size: .8rem;
+        font-weight: 800;
+        line-height: 1.2;
+        text-align: center;
+        transform: rotate(9deg);
+      }
+
+      .hero-sticker span {
+        font-size: 1.45rem;
+      }
+
+      .trust-strip {
+        padding-block: 24px;
+        background: var(--teal);
+        color: var(--white);
+      }
+
+      .trust-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .trust-item {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 4px 14px;
+        color: rgba(255, 255, 255, .92);
+        font-size: .92rem;
+        font-weight: 700;
+        text-align: center;
+      }
+
+      .trust-item + .trust-item {
+        border-left: 1px solid rgba(255, 255, 255, .2);
+      }
+
+      .trust-item svg {
+        width: 23px;
+        height: 23px;
+        flex: 0 0 auto;
+        color: #ffd39e;
+      }
+
+      .about-grid {
+        display: grid;
+        align-items: center;
+        grid-template-columns: .8fr 1.2fr;
+        gap: 84px;
+      }
+
+      .about-card {
+        position: relative;
+        display: grid;
+        min-height: 360px;
+        place-items: center;
+        overflow: hidden;
+        border-radius: 34px;
+        background: var(--sand);
+      }
+
+      .about-card::before,
+      .about-card::after {
+        position: absolute;
+        border: 1px solid rgba(15, 82, 87, .15);
+        border-radius: 50%;
+        content: "";
+      }
+
+      .about-card::before {
+        width: 300px;
+        height: 300px;
+      }
+
+      .about-card::after {
+        width: 230px;
+        height: 230px;
+      }
+
+      .about-mark {
+        position: relative;
+        z-index: 1;
+        width: 154px;
+        height: 154px;
+        overflow: hidden;
+        border-radius: 36px;
+        box-shadow: var(--shadow);
+        transform: rotate(-7deg);
+      }
+
+      .about-caption {
+        position: absolute;
+        z-index: 2;
+        right: 20px;
+        bottom: 20px;
+        max-width: 210px;
+        padding: 12px 16px;
+        border-radius: 18px 18px 5px 18px;
+        background: var(--white);
+        color: var(--teal);
+        font-size: .84rem;
+        font-weight: 700;
+        box-shadow: 0 10px 30px rgba(10, 61, 65, .1);
+      }
+
+      .about-copy .section-copy {
+        max-width: 620px;
+      }
+
+      .about-points {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px 24px;
+        margin-top: 30px;
+      }
+
+      .about-point {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+        color: var(--ink);
+        font-size: .9rem;
+        font-weight: 700;
+      }
+
+      .check {
+        display: grid;
+        width: 25px;
+        height: 25px;
+        flex: 0 0 auto;
+        place-items: center;
+        border-radius: 50%;
+        background: rgba(15, 82, 87, .1);
+        color: var(--teal);
+        font-size: .78rem;
+        font-weight: 800;
+      }
+
+      .breeds {
+        background: var(--white);
+      }
+
+      .section-top {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 42px;
+      }
+
+      .section-top .section-copy {
+        max-width: 440px;
+        margin-top: 12px;
+      }
+
+      .breed-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+
+      .breed-card {
+        position: relative;
+        min-height: 190px;
+        padding: 23px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: var(--cream);
+        transition: transform .2s ease, box-shadow .2s ease;
+      }
+
+      .breed-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 34px rgba(10, 61, 65, .09);
+      }
+
+      .breed-card:nth-child(2n) {
+        background: #f8f0e5;
+      }
+
+      .breed-emoji {
+        display: grid;
+        width: 58px;
+        height: 58px;
+        place-items: center;
+        border-radius: 18px;
+        background: var(--white);
+        font-size: 2rem;
+      }
+
+      .breed-card h3 {
+        margin: 19px 0 4px;
+        color: var(--deep-teal);
+        font-family: var(--font-display);
+        font-size: 1.06rem;
+        font-weight: 800;
+      }
+
+      .breed-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: .82rem;
+      }
+
+      .breed-index {
+        position: absolute;
+        top: 22px;
+        right: 22px;
+        color: rgba(15, 82, 87, .36);
+        font-size: .74rem;
+        font-weight: 800;
+        letter-spacing: .08em;
+      }
+
+      .available {
+        position: relative;
+        overflow: hidden;
+        background: var(--deep-teal);
+        color: var(--white);
+      }
+
+      .available::after {
+        position: absolute;
+        top: -260px;
+        right: -160px;
+        width: 560px;
+        height: 560px;
+        border: 1px solid rgba(255, 255, 255, .11);
+        border-radius: 50%;
+        content: "";
+      }
+
+      .available .container {
+        position: relative;
+        z-index: 1;
+      }
+
+      .available .eyebrow,
+      .available .section-heading {
+        color: var(--white);
+      }
+
+      .available .section-copy {
+        color: rgba(255, 255, 255, .72);
+      }
+
+      .empty-listing {
+        display: grid;
+        align-items: center;
+        grid-template-columns: 76px 1fr auto;
+        gap: 24px;
+        margin-top: 42px;
+        padding: 28px;
+        border: 1px solid rgba(255, 255, 255, .2);
+        border-radius: 26px;
+        background: rgba(255, 255, 255, .07);
+      }
+
+      .empty-icon {
+        display: grid;
+        width: 76px;
+        height: 76px;
+        place-items: center;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, .11);
+        color: #ffd39e;
+      }
+
+      .empty-icon svg {
+        width: 36px;
+        height: 36px;
+      }
+
+      .empty-listing h3 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.22rem;
+        font-weight: 800;
+      }
+
+      .empty-listing p {
+        max-width: 560px;
+        margin: 7px 0 0;
+        color: rgba(255, 255, 255, .7);
+        font-size: .93rem;
+      }
+
+      .why-grid {
+        display: grid;
+        align-items: center;
+        grid-template-columns: 1.1fr .9fr;
+        gap: 80px;
+      }
+
+      .why-list {
+        display: grid;
+        gap: 18px;
+        margin-top: 30px;
+      }
+
+      .why-item {
+        display: grid;
+        grid-template-columns: 48px 1fr;
+        gap: 15px;
+        padding: 18px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .why-icon {
+        display: grid;
+        width: 46px;
+        height: 46px;
+        place-items: center;
+        border-radius: 16px;
+        background: var(--sand);
+        color: var(--teal);
+      }
+
+      .why-icon svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      .why-item h3 {
+        margin: 0;
+        color: var(--deep-teal);
+        font-family: var(--font-display);
+        font-size: 1.03rem;
+        font-weight: 800;
+      }
+
+      .why-item p {
+        margin: 4px 0 0;
+        color: var(--muted);
+        font-size: .9rem;
+      }
+
+      .why-visual {
+        position: relative;
+        display: flex;
+        min-height: 460px;
+        align-items: flex-end;
+        padding: 34px;
+        overflow: hidden;
+        border-radius: 34px;
+        background:
+          radial-gradient(circle at 74% 25%, rgba(255, 255, 255, .3) 0 9%, transparent 9.5%),
+          linear-gradient(145deg, #e6b778, #f3d9b8 50%, #f7ebdc);
+      }
+
+      .why-visual::before,
+      .why-visual::after {
+        position: absolute;
+        border: 1px solid rgba(10, 61, 65, .15);
+        border-radius: 50%;
+        content: "";
+      }
+
+      .why-visual::before {
+        top: 42px;
+        right: 28px;
+        width: 250px;
+        height: 250px;
+      }
+
+      .why-visual::after {
+        top: 78px;
+        right: 64px;
+        width: 180px;
+        height: 180px;
+      }
+
+      .why-visual-card {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        padding: 25px;
+        border: 1px solid rgba(255, 255, 255, .65);
+        border-radius: 24px;
+        background: rgba(255, 248, 239, .88);
+        backdrop-filter: blur(10px);
+      }
+
+      .why-visual-card span {
+        color: var(--teal);
+        font-size: .75rem;
+        font-weight: 800;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+      }
+
+      .why-visual-card p {
+        margin: 10px 0 0;
+        color: var(--deep-teal);
+        font-family: var(--font-display);
+        font-size: 1.45rem;
+        font-weight: 800;
+        letter-spacing: -.04em;
+        line-height: 1.25;
+      }
+
+      .steps {
+        background: var(--sand);
+      }
+
+      .steps-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-top: 44px;
+      }
+
+      .step-card {
+        padding: 29px;
+        border: 1px solid rgba(15, 82, 87, .13);
+        border-radius: 24px;
+        background: rgba(255, 255, 255, .63);
+      }
+
+      .step-number {
+        display: grid;
+        width: 48px;
+        height: 48px;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--teal);
+        color: var(--white);
+        font-family: var(--font-display);
+        font-size: .92rem;
+        font-weight: 800;
+      }
+
+      .step-card h3 {
+        margin: 22px 0 8px;
+        color: var(--deep-teal);
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        font-weight: 800;
+      }
+
+      .step-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: .93rem;
+      }
+
+      .numbers {
+        padding-block: 76px;
+        background: var(--white);
+      }
+
+      .numbers-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 28px;
+        margin-bottom: 34px;
+      }
+
+      .numbers-head .section-heading {
+        max-width: 560px;
+        font-size: clamp(2rem, 3.6vw, 3rem);
+      }
+
+      .numbers-head > p {
+        max-width: 390px;
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .number-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        overflow: hidden;
+      }
+
+      .number-item {
+        padding: 25px 30px;
+        background: var(--cream);
+      }
+
+      .number-item + .number-item {
+        border-left: 1px solid var(--line);
+      }
+
+      .number-item strong {
+        display: block;
+        color: var(--saffron);
+        font-family: var(--font-display);
+        font-size: 2.5rem;
+        font-weight: 800;
+        letter-spacing: -.06em;
+        line-height: 1;
+      }
+
+      .number-item span {
+        display: block;
+        margin-top: 10px;
+        color: var(--deep-teal);
+        font-size: .92rem;
+        font-weight: 700;
+      }
+
+      .story {
+        overflow: hidden;
+      }
+
+      .story-panel {
+        position: relative;
+        display: grid;
+        min-height: 350px;
+        align-items: center;
+        grid-template-columns: .85fr 1.15fr;
+        gap: 52px;
+        padding: 52px;
+        overflow: hidden;
+        border-radius: 34px;
+        background: var(--teal);
+        color: var(--white);
+      }
+
+      .story-panel::after {
+        position: absolute;
+        right: -110px;
+        bottom: -240px;
+        width: 430px;
+        height: 430px;
+        border: 1px solid rgba(255, 255, 255, .17);
+        border-radius: 50%;
+        content: "";
+      }
+
+      .story-kicker {
+        position: relative;
+        z-index: 1;
+        color: #ffd39e;
+        font-size: .76rem;
+        font-weight: 800;
+        letter-spacing: .13em;
+        text-transform: uppercase;
+      }
+
+      .story-title {
+        position: relative;
+        z-index: 1;
+        margin: 14px 0 0;
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 4vw, 3.4rem);
+        font-weight: 800;
+        letter-spacing: -.055em;
+        line-height: 1.08;
+      }
+
+      .story-quote {
+        position: relative;
+        z-index: 1;
+        margin: 0;
+        color: rgba(255, 255, 255, .92);
+        font-family: var(--font-display);
+        font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+        font-weight: 600;
+        letter-spacing: -.025em;
+        line-height: 1.45;
+      }
+
+      .story-quote span {
+        color: #ffd39e;
+      }
+
+      .health-grid {
+        display: grid;
+        align-items: center;
+        grid-template-columns: 1fr 1fr;
+        gap: 76px;
+      }
+
+      .health-card {
+        padding: 34px;
+        border-radius: 28px;
+        background: var(--white);
+        box-shadow: var(--shadow);
+      }
+
+      .health-card h3 {
+        margin: 0;
+        color: var(--deep-teal);
+        font-family: var(--font-display);
+        font-size: 1.2rem;
+        font-weight: 800;
+      }
+
+      .health-card > p {
+        margin: 8px 0 20px;
+        color: var(--muted);
+        font-size: .9rem;
+      }
+
+      .health-checks {
+        display: grid;
+        gap: 13px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .health-checks li {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+        color: var(--ink);
+        font-size: .9rem;
+      }
+
+      .health-checks .check {
+        width: 22px;
+        height: 22px;
+        font-size: .7rem;
+      }
+
+      .health-note {
+        margin: 18px 0 0;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: .78rem;
+      }
+
+      .breeders {
+        background: #f5eee4;
+      }
+
+      .breeder-grid {
+        display: grid;
+        align-items: center;
+        grid-template-columns: 1.15fr .85fr;
+        gap: 72px;
+      }
+
+      .breeder-aside {
+        padding: 30px;
+        border: 1px solid rgba(15, 82, 87, .14);
+        border-radius: 26px;
+        background: var(--cream);
+      }
+
+      .breeder-aside h3 {
+        margin: 0 0 15px;
+        color: var(--deep-teal);
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        font-weight: 800;
+      }
+
+      .breeder-aside p {
+        margin: 0;
+        color: var(--muted);
+        font-size: .92rem;
+      }
+
+      .breeder-aside .button {
+        margin-top: 22px;
+      }
+
+      .journal {
+        background: var(--white);
+      }
+
+      .journal-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-top: 40px;
+      }
+
+      .journal-card {
+        display: flex;
+        min-height: 250px;
+        flex-direction: column;
+        padding: 25px;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: var(--cream);
+      }
+
+      .journal-type {
+        color: var(--teal);
+        font-size: .73rem;
+        font-weight: 800;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+      }
+
+      .journal-card h3 {
+        margin: 21px 0 8px;
+        color: var(--deep-teal);
+        font-family: var(--font-display);
+        font-size: 1.18rem;
+        font-weight: 800;
+        letter-spacing: -.025em;
+        line-height: 1.3;
+      }
+
+      .journal-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: .88rem;
+      }
+
+      .journal-card a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: auto;
+        padding-top: 20px;
+        color: var(--teal);
+        font-size: .85rem;
+        font-weight: 800;
+      }
+
+      .journal-card a:hover {
+        color: #b75e0b;
+      }
+
+      .faq-grid {
+        display: grid;
+        grid-template-columns: .72fr 1.28fr;
+        gap: 72px;
+      }
+
+      .faq-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .faq-list details {
+        padding: 19px 21px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, .72);
+      }
+
+      .faq-list summary {
+        position: relative;
+        padding-right: 32px;
+        color: var(--deep-teal);
+        cursor: pointer;
+        font-family: var(--font-display);
+        font-size: .98rem;
+        font-weight: 800;
+        list-style: none;
+      }
+
+      .faq-list summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .faq-list summary::after {
+        position: absolute;
+        top: -2px;
+        right: 0;
+        color: var(--saffron);
+        content: "+";
+        font-size: 1.45rem;
+        line-height: 1;
+      }
+
+      .faq-list details[open] summary::after {
+        content: "−";
+      }
+
+      .faq-list details p {
+        margin: 12px 0 0;
+        color: var(--muted);
+        font-size: .9rem;
+      }
+
+      .faq-help {
+        margin-top: 23px;
+        color: var(--muted);
+        font-size: .9rem;
+      }
+
+      .faq-help a {
+        color: var(--teal);
+        font-weight: 800;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .contact {
+        padding-block: 92px;
+        background: var(--sand);
+      }
+
+      .contact-grid {
+        display: grid;
+        align-items: start;
+        grid-template-columns: .9fr 1.1fr;
+        gap: 74px;
+      }
+
+      .contact-copy .section-copy {
+        margin-bottom: 27px;
+      }
+
+      .contact-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--teal);
+        font-weight: 800;
+      }
+
+      .contact-link svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .enquiry-form {
+        display: grid;
+        gap: 15px;
+        padding: 30px;
+        border-radius: 26px;
+        background: var(--white);
+        box-shadow: 0 14px 40px rgba(10, 61, 65, .08);
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+
+      .form-field {
+        display: grid;
+        gap: 7px;
+      }
+
+      .form-field label {
+        color: var(--deep-teal);
+        font-size: .82rem;
+        font-weight: 800;
+      }
+
+      .form-field input,
+      .form-field select,
+      .form-field textarea {
+        width: 100%;
+        min-height: 48px;
+        padding: 12px 14px;
+        border: 1px solid rgba(15, 82, 87, .18);
+        border-radius: 12px;
+        background: #fffdfa;
+        color: var(--ink);
+        font-size: .9rem;
+      }
+
+      .form-field textarea {
+        min-height: 94px;
+        resize: vertical;
+      }
+
+      .form-field input::placeholder,
+      .form-field textarea::placeholder {
+        color: #89979a;
+      }
+
+      .form-note {
+        margin: -2px 0 0;
+        color: var(--muted);
+        font-size: .76rem;
+      }
+
+      .enquiry-form .button {
+        justify-self: start;
+      }
+
+      .site-footer {
+        padding: 58px 0 22px;
+        background: var(--deep-teal);
+        color: var(--white);
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.35fr .8fr .8fr;
+        gap: 60px;
+        padding-bottom: 42px;
+      }
+
+      .footer-brand {
+        width: 190px;
+        margin-bottom: 15px;
+      }
+
+      .footer-intro {
+        max-width: 330px;
+        margin: 0;
+        color: rgba(255, 255, 255, .69);
+        font-size: .9rem;
+      }
+
+      .footer-contact {
+        display: grid;
+        gap: 7px;
+        margin-top: 18px;
+        color: #ffd39e;
+        font-size: .9rem;
+        font-weight: 700;
+      }
+
+      .footer-contact a:hover,
+      .footer-links a:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .footer-col h2 {
+        margin: 0 0 15px;
+        color: #ffd39e;
+        font-size: .83rem;
+        font-weight: 800;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+      }
+
+      .footer-links {
+        display: grid;
+        gap: 9px;
+        padding: 0;
+        color: rgba(255, 255, 255, .8);
+        font-size: .88rem;
+        list-style: none;
+      }
+
+      .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        padding-top: 19px;
+        border-top: 1px solid rgba(255, 255, 255, .16);
+        color: rgba(255, 255, 255, .58);
+        font-size: .78rem;
+      }
+
+      .whatsapp-float {
+        position: fixed;
+        z-index: 25;
+        right: 22px;
+        bottom: 22px;
+        display: grid;
+        width: 58px;
+        height: 58px;
+        place-items: center;
+        border: 3px solid var(--cream);
+        border-radius: 50%;
+        background: #25d366;
+        color: var(--white);
+        box-shadow: 0 8px 24px rgba(10, 61, 65, .22);
+        transition: transform .18s ease;
+      }
+
+      .whatsapp-float:hover {
+        transform: translateY(-3px);
+      }
+
+      .whatsapp-float svg {
+        width: 28px;
+        height: 28px;
+      }
+
+      @media (max-width: 980px) {
+        .main-nav {
+          gap: 16px;
+          font-size: .83rem;
         }
 
-        /* Custom Swiper Adjustments */
-        .swiper-wrapper {
-            display: flex;
+        .brand {
+          width: 165px;
         }
 
-        .swiper-slide {
-            flex-shrink: 0;
+        .hero-grid,
+        .about-grid,
+        .why-grid,
+        .health-grid,
+        .breeder-grid,
+        .contact-grid {
+          gap: 48px;
         }
 
-        /* Next.js Image fix for pure HTML */
-        .pet-card-image img,
-        .breed-image,
-        .banner-image-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+        .breed-grid {
+          grid-template-columns: repeat(2, 1fr);
         }
 
-        /* Sticky Header */
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 50;
-            background: white;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        .faq-grid {
+          gap: 42px;
+        }
+      }
+
+      @media (max-width: 760px) {
+        html {
+          scroll-padding-top: 74px;
         }
 
-        /* Mobile Menu */
-        .mobile-menu {
-            display: none;
+        .container {
+          width: min(100% - 36px, 580px);
         }
 
-        .mobile-menu.active {
-            display: block;
-            position: absolute;
-            top: 100%;
-            left: 0;
-            width: 100%;
-            background: white;
-            padding: 20px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        .section-pad {
+          padding-block: 76px;
         }
+
+        .topline {
+          font-size: .72rem;
+        }
+
+        .nav-wrap {
+          min-height: 72px;
+          gap: 12px;
+        }
+
+        .brand {
+          width: 154px;
+          margin-right: auto;
+        }
+
+        .menu-toggle {
+          display: flex;
+          order: 3;
+        }
+
+        .nav-actions .button {
+          min-height: 42px;
+          padding: 9px 13px;
+          font-size: .79rem;
+        }
+
+        .main-nav {
+          position: absolute;
+          top: calc(100% + 1px);
+          right: 0;
+          left: 0;
+          display: none;
+          align-items: stretch;
+          padding: 10px 22px 20px;
+          border-bottom: 1px solid var(--line);
+          background: var(--cream);
+          box-shadow: 0 18px 24px rgba(10, 61, 65, .08);
+        }
+
+        .main-nav.is-open {
+          display: grid;
+          gap: 0;
+        }
+
+        .main-nav a {
+          padding: 11px 0;
+          border-bottom: 1px solid rgba(15, 82, 87, .1);
+        }
+
+        .hero {
+          padding: 56px 0 54px;
+        }
+
+        .hero-grid {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+
+        .hero-copy {
+          max-width: none;
+        }
+
+        .hero h1 {
+          max-width: 620px;
+          font-size: clamp(3rem, 12vw, 4.5rem);
+        }
+
+        .hero-art {
+          min-height: 350px;
+          margin-top: 4px;
+        }
+
+        .hero-art::before {
+          top: 3%;
+          right: 8%;
+          width: min(350px, 82%);
+        }
+
+        .puppy-art {
+          top: 0;
+          right: 2%;
+          width: 95%;
+          height: 340px;
+        }
+
+        .hero-sticker {
+          right: 1%;
+          bottom: 0;
+          width: 90px;
+          height: 90px;
+          font-size: .69rem;
+        }
+
+        .hero-sticker span {
+          font-size: 1.2rem;
+        }
+
+        .trust-grid {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+
+        .trust-item {
+          justify-content: flex-start;
+          padding: 12px 4px;
+          text-align: left;
+        }
+
+        .trust-item + .trust-item {
+          border-top: 1px solid rgba(255, 255, 255, .2);
+          border-left: 0;
+        }
+
+        .about-grid,
+        .why-grid,
+        .health-grid,
+        .breeder-grid,
+        .contact-grid,
+        .faq-grid {
+          grid-template-columns: 1fr;
+          gap: 36px;
+        }
+
+        .about-card {
+          min-height: 290px;
+        }
+
+        .about-card::before {
+          width: 250px;
+          height: 250px;
+        }
+
+        .about-card::after {
+          width: 190px;
+          height: 190px;
+        }
+
+        .about-points {
+          gap: 16px 12px;
+        }
+
+        .section-top,
+        .numbers-head {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .breed-grid {
+          gap: 12px;
+        }
+
+        .breed-card {
+          min-height: 174px;
+          padding: 18px;
+        }
+
+        .breed-card h3 {
+          font-size: .98rem;
+        }
+
+        .empty-listing {
+          grid-template-columns: 58px 1fr;
+          gap: 16px;
+          padding: 20px;
+        }
+
+        .empty-icon {
+          width: 58px;
+          height: 58px;
+          border-radius: 17px;
+        }
+
+        .empty-icon svg {
+          width: 29px;
+          height: 29px;
+        }
+
+        .empty-listing .button {
+          grid-column: 1 / -1;
+          justify-self: start;
+        }
+
+        .why-visual {
+          min-height: 340px;
+          padding: 22px;
+        }
+
+        .why-visual-card p {
+          font-size: 1.25rem;
+        }
+
+        .steps-grid {
+          grid-template-columns: 1fr;
+          gap: 12px;
+          margin-top: 30px;
+        }
+
+        .step-card {
+          padding: 23px;
+        }
+
+        .step-card h3 {
+          margin-top: 16px;
+        }
+
+        .numbers {
+          padding-block: 62px;
+        }
+
+        .number-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .number-item {
+          display: flex;
+          align-items: center;
+          gap: 20px;
+          padding: 20px 24px;
+        }
+
+        .number-item + .number-item {
+          border-top: 1px solid var(--line);
+          border-left: 0;
+        }
+
+        .number-item strong {
+          min-width: 55px;
+          font-size: 2rem;
+        }
+
+        .number-item span {
+          margin-top: 0;
+        }
+
+        .story-panel {
+          min-height: 0;
+          grid-template-columns: 1fr;
+          gap: 27px;
+          padding: 32px 26px;
+        }
+
+        .health-card {
+          padding: 25px;
+        }
+
+        .journal-grid {
+          grid-template-columns: 1fr;
+          gap: 12px;
+          margin-top: 28px;
+        }
+
+        .journal-card {
+          min-height: 220px;
+        }
+
+        .faq-list details {
+          padding: 17px;
+        }
+
+        .contact {
+          padding-block: 72px;
+        }
+
+        .enquiry-form {
+          padding: 22px;
+        }
+
+        .form-row {
+          grid-template-columns: 1fr;
+          gap: 15px;
+        }
+
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 34px 22px;
+        }
+
+        .footer-grid > :first-child {
+          grid-column: 1 / -1;
+        }
+
+        .footer-bottom {
+          flex-direction: column;
+          gap: 7px;
+        }
+
+        .whatsapp-float {
+          right: 15px;
+          bottom: 15px;
+          width: 52px;
+          height: 52px;
+        }
+      }
+
+      @media (max-width: 390px) {
+        .container {
+          width: calc(100% - 28px);
+        }
+
+        .brand {
+          width: 134px;
+        }
+
+        .nav-actions .button {
+          padding-inline: 10px;
+        }
+
+        .hero h1 {
+          font-size: 2.85rem;
+        }
+
+        .hero-actions .button {
+          width: 100%;
+        }
+
+        .breed-card {
+          padding: 14px;
+        }
+
+        .breed-emoji {
+          width: 50px;
+          height: 50px;
+          font-size: 1.7rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: .01ms !important;
+        }
+      }
     </style>
-</head>
+  </head>
+  <body>
+    <div class="topline">
+      A thoughtful beginning for a lifelong friendship. <a href="#how-it-works">See how it works <span aria-hidden="true">→</span></a>
+    </div>
 
-<body class="antialiased text-[#00171F]">
-
-    <header class="py-4">
-        <nav class="container mx-auto flex items-center justify-between px-4">
-            <button class="lg:hidden" onclick="toggleMenu()">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="4" x2="20" y1="12" y2="12"></line>
-                    <line x1="4" x2="20" y1="6" y2="6"></line>
-                    <line x1="4" x2="20" y1="18" y2="18"></line>
-                </svg>
-            </button>
-
-            <a class="brand" href="/">
-                <img src="https://res.cloudinary.com/narutosanjiv/image/upload/v1769439106/getpuppy_tavpwa.png"
-                    alt="Get Puppy" class="h-10">
-            </a>
-
-            <div class="hidden lg:flex gap-8 font-medium">
-                <a href="#" class="hover:text-[#F87315]">Home</a>
-                <a href="#" class="hover:text-[#F87315]">All Puppies</a>
-                <a href="#" class="hover:text-[#F87315]">Puppy Breeds</a>
-                <a href="#" class="hover:text-[#F87315]">Sell Puppy</a>
-                <a href="#" class="hover:text-[#F87315]">Blog</a>
-            </div>
-
-            <div class="flex items-center gap-4">
-                <div class="hidden md:flex relative border rounded-full px-4 py-2 bg-gray-50">
-                    <input type="text" placeholder="Search puppies here..."
-                        class="bg-transparent outline-none text-sm w-64">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" class="text-gray-400">
-                        <circle cx="11" cy="11" r="8"></circle>
-                        <path d="m21 21-4.3-4.3"></path>
-                    </svg>
-                </div>
-                <div class="flex items-center gap-1 cursor-pointer">
-                    <span class="text-sm font-semibold">Delhi NCR</span>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="m6 9 6 6 6-6"></path>
-                    </svg>
-                </div>
-                <button class="bg-black text-white px-4 py-2 rounded-full text-sm font-medium">Login</button>
-            </div>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="#home" aria-label="GetYourPuppy home">
+          <img src="brand/logo-horizontal.svg" alt="GetYourPuppy">
+        </a>
+        <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+          <a href="#about">Our story</a>
+          <a href="#breeds">Explore breeds</a>
+          <a href="#puppies">Puppies</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#faq">FAQs</a>
         </nav>
-
-        <div id="mobileMenu" class="mobile-menu lg:hidden">
-            <ul class="space-y-4 font-medium">
-                <li><a href="#">Home</a></li>
-                <li><a href="#">All Puppies</a></li>
-                <li><a href="#">Sell Puppy</a></li>
-                <li><a href="#">Blog</a></li>
-            </ul>
+        <div class="nav-actions">
+          <a class="button" href="https://wa.me/917057190606?text=Hi%20GetYourPuppy%2C%20I%20am%20looking%20for%20a%20puppy">
+            Let’s talk
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
         </div>
+        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
     </header>
 
     <main>
-        <section class="relative bg-[#FFFBE6] py-16 overflow-hidden">
-            <div class="container mx-auto px-4 flex flex-col-reverse md:flex-row items-center relative z-10">
-                <div class="md:w-1/2 space-y-6 text-center md:text-left">
-                    <div
-                        class="inline-block bg-white px-4 py-1 rounded-full text-sm font-semibold text-[#F87315] shadow-sm">
-                        Wide range of puppies</div>
-                    <h1 class="text-4xl md:text-6xl font-bold leading-tight">Bring your Puppy friend home today</h1>
-                    <p class="text-lg text-gray-600">Find a happy partner for you</p>
-                    <a href="#"
-                        class="inline-block bg-[#F87315] text-white px-8 py-3 rounded-full font-bold hover:bg-[#e06510] transition">Explore
-                        Puppies</a>
-                </div>
-                <div class="md:w-1/2 relative">
-                    <img src="https://www.pngall.com/wp-content/uploads/4/Labrador-Retriever-Puppy-PNG-Free-Image.png"
-                        alt="Happy Dog" class="w-full max-w-lg mx-auto">
-                </div>
+      <section class="hero" id="home">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Good things start with a hello</p>
+            <h1>Find your kind of <span>wonderful.</span></h1>
+            <p>Choosing a puppy is a big, heart-full decision. Take your time, explore the breeds, and start with a conversation that feels right.</p>
+            <div class="hero-actions">
+              <a class="button" href="#contact">
+                Start your search
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a class="button button--outline" href="#breeds">Meet the breeds</a>
             </div>
-            <img src="https://goodfurs.in/images/banner-overlay.png"
-                class="absolute top-0 left-0 w-full h-full object-cover opacity-10 -z-0">
-        </section>
+            <p class="hero-note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-8-4.35-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.65-8 11-8 11Z"/></svg>
+              No rush. Just thoughtful steps towards a new best friend.
+            </p>
+          </div>
+          <div class="hero-art" aria-label="Illustration of a happy puppy" role="img">
+            <svg class="puppy-art" viewBox="0 0 560 460" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <ellipse cx="288" cy="414" rx="155" ry="19" fill="#0A3D41" opacity=".12"/>
+              <path d="M161 159C112 117 87 160 102 241C112 295 142 316 184 291L206 237L161 159Z" fill="#B56B3D"/>
+              <path d="M403 159C452 117 477 160 462 241C452 295 422 316 380 291L358 237L403 159Z" fill="#B56B3D"/>
+              <path d="M152 212C152 118 201 67 282 67C363 67 412 118 412 212C412 302 356 349 282 349C208 349 152 302 152 212Z" fill="#F4E6D4"/>
+              <path d="M171 213C171 142 209 104 282 104C355 104 393 142 393 213C393 288 345 325 282 325C219 325 171 288 171 213Z" fill="#FFF8EF"/>
+              <path d="M218 210C218 197 228 187 241 187C254 187 264 197 264 210C264 223 254 233 241 233C228 233 218 223 218 210Z" fill="#1F2A2E"/>
+              <path d="M300 210C300 197 310 187 323 187C336 187 346 197 346 210C346 223 336 233 323 233C310 233 300 223 300 210Z" fill="#1F2A2E"/>
+              <circle cx="235" cy="202" r="4" fill="white"/>
+              <circle cx="317" cy="202" r="4" fill="white"/>
+              <ellipse cx="282" cy="270" rx="52" ry="39" fill="#F4E6D4"/>
+              <path d="M263 254C263 243 301 243 301 254C301 268 291 275 282 275C273 275 263 268 263 254Z" fill="#1F2A2E"/>
+              <path d="M282 275V288M260 292C271 305 293 305 304 292" stroke="#1F2A2E" stroke-width="5" stroke-linecap="round"/>
+              <path d="M241 350C236 368 231 388 230 405M323 350C328 368 333 388 334 405" stroke="#B56B3D" stroke-width="22" stroke-linecap="round"/>
+              <path d="M206 409H243M320 409H357" stroke="#B56B3D" stroke-width="18" stroke-linecap="round"/>
+              <path d="M274 350C274 350 253 333 253 321C253 312 264 307 274 316C284 307 295 312 295 321C295 333 274 350 274 350Z" fill="#F28C28"/>
+            </svg>
+            <div class="hero-sticker"><span>♥</span> made for<br>good days</div>
+          </div>
+        </div>
+      </section>
 
-        <section class="py-16">
-            <div class="container mx-auto px-4">
-                <div class="flex justify-between items-end mb-8">
-                    <h2 class="text-3xl font-bold">Find your Perfect Pet</h2>
-                    <div class="flex gap-2">
-                        <button class="swiper-prev-breed p-2 rounded-full border hover:bg-gray-100">←</button>
-                        <button class="swiper-next-breed p-2 rounded-full border hover:bg-gray-100">→</button>
-                    </div>
-                </div>
+      <section class="trust-strip" aria-label="Our approach">
+        <div class="container trust-grid">
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-4Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>
+            Thoughtful breed discovery
+          </div>
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg>
+            Open, no-pressure conversations
+          </div>
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 14.8 9.2 21.5 10 16.5 14.5 17.8 21 12 17.6 6.2 21 7.5 14.5 2.5 10l6.7-.8L12 3Z"/></svg>
+            A confident first step
+          </div>
+        </div>
+      </section>
 
-                <div class="swiper breedSwiper">
-                    <div class="swiper-wrapper">
-                        <div class="swiper-slide text-center cursor-pointer group">
-                            <div
-                                class="w-40 h-40 mx-auto rounded-full overflow-hidden border-4 border-transparent group-hover:border-[#F87315] transition">
-                                <img src="https://res.cloudinary.com/drykz8auv/image/upload/v1756022323/labordar_baaf52de03.png"
-                                    class="w-full h-full object-cover">
-                            </div>
-                            <h3 class="mt-4 font-bold text-lg">Labrador</h3>
-                        </div>
-                        <div class="swiper-slide text-center cursor-pointer group">
-                            <div
-                                class="w-40 h-40 mx-auto rounded-full overflow-hidden border-4 border-transparent group-hover:border-[#F87315] transition">
-                                <img src="https://res.cloudinary.com/drykz8auv/image/upload/v1760881677/Beagle_Dog_PNG_633d05cc5c.png"
-                                    class="w-full h-full object-cover">
-                            </div>
-                            <h3 class="mt-4 font-bold text-lg">Beagle</h3>
-                        </div>
-                        <div class="swiper-slide text-center cursor-pointer group">
-                            <div
-                                class="w-40 h-40 mx-auto rounded-full overflow-hidden border-4 border-transparent group-hover:border-[#F87315] transition">
-                                <img src="https://res.cloudinary.com/drykz8auv/image/upload/v1760887406/R_1_79eda0943b.png"
-                                    class="w-full h-full object-cover">
-                            </div>
-                            <h3 class="mt-4 font-bold text-lg">German Shepherd</h3>
-                        </div>
-                        <div class="swiper-slide text-center cursor-pointer group">
-                            <div
-                                class="w-40 h-40 mx-auto rounded-full overflow-hidden border-4 border-transparent group-hover:border-[#F87315] transition">
-                                <img src="https://res.cloudinary.com/drykz8auv/image/upload/v1760888044/Golden_Retriever_Puppy_PNG_Free_Image_deaeeaa569.png"
-                                    class="w-full h-full object-cover">
-                            </div>
-                            <h3 class="mt-4 font-bold text-lg">Golden Retriever</h3>
-                        </div>
-                        <div class="swiper-slide text-center cursor-pointer group">
-                            <div
-                                class="w-40 h-40 mx-auto rounded-full overflow-hidden border-4 border-transparent group-hover:border-[#F87315] transition">
-                                <img src="https://res.cloudinary.com/drykz8auv/image/upload/v1760890295/husky_PNG_20_deb4649c05.png"
-                                    class="w-full h-full object-cover">
-                            </div>
-                            <h3 class="mt-4 font-bold text-lg">Husky</h3>
-                        </div>
-                        <div class="swiper-slide text-center cursor-pointer group">
-                            <div
-                                class="w-40 h-40 mx-auto rounded-full overflow-hidden border-4 border-transparent group-hover:border-[#F87315] transition">
-                                <img src="https://res.cloudinary.com/drykz8auv/image/upload/v1760889028/R_3_9e389fe452.png"
-                                    class="w-full h-full object-cover">
-                            </div>
-                            <h3 class="mt-4 font-bold text-lg">Shih-Tzu</h3>
-                        </div>
-                    </div>
-                </div>
+      <section class="section-pad" id="about">
+        <div class="container about-grid">
+          <div class="about-card" aria-hidden="true">
+            <img class="about-mark" src="brand/mark.svg" alt="">
+            <div class="about-caption">A little more care, from the very first hello.</div>
+          </div>
+          <div class="about-copy">
+            <p class="eyebrow">A little about us</p>
+            <h2 class="section-heading">A people-first start to puppy parenthood.</h2>
+            <p class="section-copy">At GetYourPuppy, we believe finding a companion should feel considered, kind and clear. We’re here to help you explore what suits your life, understand what to ask, and take the next step when you’re ready.</p>
+            <div class="about-points">
+              <div class="about-point"><span class="check" aria-hidden="true">✓</span><span>Start with the questions that matter to you</span></div>
+              <div class="about-point"><span class="check" aria-hidden="true">✓</span><span>Explore breeds and their needs</span></div>
+              <div class="about-point"><span class="check" aria-hidden="true">✓</span><span>Make space for an unhurried decision</span></div>
+              <div class="about-point"><span class="check" aria-hidden="true">✓</span><span>Keep your puppy’s wellbeing in view</span></div>
             </div>
-        </section>
+          </div>
+        </div>
+      </section>
 
-        <section class="py-16 bg-[#FCF0E8]">
-            <div class="container mx-auto px-4 text-center">
-                <h2 class="text-3xl font-bold mb-8">Explore our best Puppies</h2>
-
-                <div class="flex flex-wrap justify-center gap-4 mb-10">
-                    <button
-                        class="px-6 py-2 rounded-full border border-gray-300 hover:bg-[#00171F] hover:text-white transition">Small
-                        Dogs</button>
-                    <button
-                        class="px-6 py-2 rounded-full border border-gray-300 hover:bg-[#00171F] hover:text-white transition">Training
-                        Dogs</button>
-                    <button
-                        class="px-6 py-2 rounded-full border border-gray-300 hover:bg-[#00171F] hover:text-white transition">Medium
-                        Breed</button>
-                    <button class="px-6 py-2 rounded-full bg-[#00171F] text-white">Large Breeds</button>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                    <div class="bg-white rounded-xl overflow-hidden border border-gray-200 hover:shadow-lg transition">
-                        <div class="relative h-64">
-                            <img src="https://res.cloudinary.com/drykz8auv/image/upload/v1762495373/Whats_App_Image_2025_11_07_at_11_29_15_AM_c6d07aa555.jpg"
-                                class="w-full h-full object-cover">
-                        </div>
-                        <div class="p-4 text-left">
-                            <div class="flex justify-between items-center mb-1">
-                                <h3 class="text-xl font-bold">SWEETIE</h3>
-                                <span class="text-[#F87315] font-bold">₹22,000</span>
-                            </div>
-                            <p class="text-gray-500 text-sm mb-3">Golden Retriever • Female • 8 weeks</p>
-                            <div class="flex gap-2 text-xs mb-3">
-                                <span class="bg-green-50 text-green-700 px-2 py-1 rounded">Purebred</span>
-                                <span class="bg-blue-50 text-blue-700 px-2 py-1 rounded">Health Cert</span>
-                            </div>
-                            <div class="text-gray-400 text-xs flex items-center gap-1">📍 Delhi NCR</div>
-                        </div>
-                    </div>
-
-                    <div class="bg-white rounded-xl overflow-hidden border border-gray-200 hover:shadow-lg transition">
-                        <div class="relative h-64">
-                            <img src="https://res.cloudinary.com/drykz8auv/image/upload/v1762318881/Whats_App_Image_2025_11_05_at_10_20_20_AM_97cb767a44.jpg"
-                                class="w-full h-full object-cover">
-                        </div>
-                        <div class="p-4 text-left">
-                            <div class="flex justify-between items-center mb-1">
-                                <h3 class="text-xl font-bold">Sky</h3>
-                                <span class="text-[#F87315] font-bold">₹32,000</span>
-                            </div>
-                            <p class="text-gray-500 text-sm mb-3">American Pitbull • Male • 8 weeks</p>
-                            <div class="flex gap-2 text-xs mb-3">
-                                <span class="bg-green-50 text-green-700 px-2 py-1 rounded">Purebred</span>
-                            </div>
-                            <div class="text-gray-400 text-xs flex items-center gap-1">📍 Delhi NCR</div>
-                        </div>
-                    </div>
-
-                    <div class="bg-white rounded-xl overflow-hidden border border-gray-200 hover:shadow-lg transition">
-                        <div class="relative h-64">
-                            <img src="https://res.cloudinary.com/drykz8auv/image/upload/v1737356225/IMG_20241010_WA_0163_1756b33b8f.jpg"
-                                class="w-full h-full object-cover">
-                        </div>
-                        <div class="p-4 text-left">
-                            <div class="flex justify-between items-center mb-1">
-                                <h3 class="text-xl font-bold">Leo</h3>
-                                <span class="text-[#F87315] font-bold">₹40,000</span>
-                            </div>
-                            <p class="text-gray-500 text-sm mb-3">German Shepherd • Male • 7 weeks</p>
-                            <div class="flex gap-2 text-xs mb-3">
-                                <span class="bg-green-50 text-green-700 px-2 py-1 rounded">Purebred</span>
-                                <span class="bg-blue-50 text-blue-700 px-2 py-1 rounded">Health Cert</span>
-                            </div>
-                            <div class="text-gray-400 text-xs flex items-center gap-1">📍 Available in 3 Cities</div>
-                        </div>
-                    </div>
-
-                    <div class="bg-white rounded-xl overflow-hidden border border-gray-200 hover:shadow-lg transition">
-                        <div class="relative h-64">
-                            <img src="https://res.cloudinary.com/drykz8auv/image/upload/v1737356225/IMG_20241101_WA_0079_3fe9d88ff5.jpg"
-                                class="w-full h-full object-cover">
-                        </div>
-                        <div class="p-4 text-left">
-                            <div class="flex justify-between items-center mb-1">
-                                <h3 class="text-xl font-bold">Pippa</h3>
-                                <span class="text-[#F87315] font-bold">₹40,000</span>
-                            </div>
-                            <p class="text-gray-500 text-sm mb-3">German Shepherd • Male • 7 weeks</p>
-                            <div class="flex gap-2 text-xs mb-3">
-                                <span class="bg-green-50 text-green-700 px-2 py-1 rounded">Purebred</span>
-                            </div>
-                            <div class="text-gray-400 text-xs flex items-center gap-1">📍 Available in 3 Cities</div>
-                        </div>
-                    </div>
-                </div>
-
-                <a href="#"
-                    class="inline-flex items-center gap-2 mt-10 bg-[#F87315] text-white px-8 py-3 rounded-full font-bold hover:bg-[#e06510] transition">
-                    Browse & Buy <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M5 12h14"></path>
-                        <path d="m12 5 7 7-7 7"></path>
-                    </svg>
-                </a>
+      <section class="section-pad breeds" id="breeds">
+        <div class="container">
+          <div class="section-top">
+            <div>
+              <p class="eyebrow">A world of wagging tails</p>
+              <h2 class="section-heading">Which breed feels like your kind of wonderful?</h2>
             </div>
-        </section>
+            <p class="section-copy">Every breed has its own personality, energy and care needs. Here are a few lovely places to start exploring.</p>
+          </div>
+          <div class="breed-grid">
+            <article class="breed-card">
+              <span class="breed-index">01</span>
+              <div class="breed-emoji" aria-hidden="true">🐕</div>
+              <h3>Labrador Retriever</h3>
+              <p>Friendly, playful & people-loving</p>
+            </article>
+            <article class="breed-card">
+              <span class="breed-index">02</span>
+              <div class="breed-emoji" aria-hidden="true">🦮</div>
+              <h3>Golden Retriever</h3>
+              <p>Gentle, bright & full of heart</p>
+            </article>
+            <article class="breed-card">
+              <span class="breed-index">03</span>
+              <div class="breed-emoji" aria-hidden="true">🐶</div>
+              <h3>Beagle</h3>
+              <p>Curious, merry & nose-first</p>
+            </article>
+            <article class="breed-card">
+              <span class="breed-index">04</span>
+              <div class="breed-emoji" aria-hidden="true">🐺</div>
+              <h3>German Shepherd</h3>
+              <p>Smart, devoted & energetic</p>
+            </article>
+            <article class="breed-card">
+              <span class="breed-index">05</span>
+              <div class="breed-emoji" aria-hidden="true">🐩</div>
+              <h3>Shih Tzu</h3>
+              <p>Affectionate, lively & companionable</p>
+            </article>
+            <article class="breed-card">
+              <span class="breed-index">06</span>
+              <div class="breed-emoji" aria-hidden="true">🐕‍🦺</div>
+              <h3>Pomeranian</h3>
+              <p>Small in size, big in spirit</p>
+            </article>
+            <article class="breed-card">
+              <span class="breed-index">07</span>
+              <div class="breed-emoji" aria-hidden="true">🐾</div>
+              <h3>Indie dogs</h3>
+              <p>One-of-a-kind, wonderful companions</p>
+            </article>
+            <article class="breed-card">
+              <span class="breed-index">08</span>
+              <div class="breed-emoji" aria-hidden="true">🐾</div>
+              <h3>Still exploring?</h3>
+              <p>Let’s find a good fit for your routine</p>
+            </article>
+          </div>
+        </div>
+      </section>
 
-        <section class="py-16">
-            <div class="container mx-auto px-4">
-                <div class="grid md:grid-cols-2 items-center gap-10">
-                    <div>
-                        <img src="https://goodfurs.in/images/brand-pet.png" class="w-3/4 mx-auto md:w-full">
-                    </div>
-                    <div>
-                        <h5 class="text-[#F87315] font-bold uppercase mb-2">All Getpuppy Benefits</h5>
-                        <p class="text-gray-600 mb-8">At Get Puppy, we believe that every puppy deserves a loving home.
-                            We carefully verify breeders, ensure every puppy is healthy and vaccinated, and provide
-                            complete guidance from selection to delivery.</p>
-
-                        <div class="grid sm:grid-cols-2 gap-6">
-                            <div class="flex gap-4">
-                                <div
-                                    class="w-10 h-10 bg-[#FCF0E8] rounded-full flex items-center justify-center text-[#F87315]">
-                                    ✓</div>
-                                <div>
-                                    <h4 class="font-bold">Healthy & Vaccinated</h4>
-                                    <p class="text-sm text-gray-500">All puppies fully vaccinated.</p>
-                                </div>
-                            </div>
-                            <div class="flex gap-4">
-                                <div
-                                    class="w-10 h-10 bg-[#FCF0E8] rounded-full flex items-center justify-center text-[#F87315]">
-                                    ✓</div>
-                                <div>
-                                    <h4 class="font-bold">Purebred Certification</h4>
-                                    <p class="text-sm text-gray-500">Certificates with every puppy.</p>
-                                </div>
-                            </div>
-                            <div class="flex gap-4">
-                                <div
-                                    class="w-10 h-10 bg-[#FCF0E8] rounded-full flex items-center justify-center text-[#F87315]">
-                                    ✓</div>
-                                <div>
-                                    <h4 class="font-bold">Free Vet Assistance</h4>
-                                    <p class="text-sm text-gray-500">3 months free support.</p>
-                                </div>
-                            </div>
-                            <div class="flex gap-4">
-                                <div
-                                    class="w-10 h-10 bg-[#FCF0E8] rounded-full flex items-center justify-center text-[#F87315]">
-                                    ✓</div>
-                                <div>
-                                    <h4 class="font-bold">Health Assurance</h4>
-                                    <p class="text-sm text-gray-500">Puppies come with health certs.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+      <section class="section-pad available" id="puppies">
+        <div class="container">
+          <p class="eyebrow">A new friend, when the time is right</p>
+          <h2 class="section-heading">Puppies looking for their people.</h2>
+          <p class="section-copy">We don’t display listings here until there are current details to share. If you have a breed in mind, get in touch and tell us what you’re looking for.</p>
+          <div class="empty-listing">
+            <div class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20s-7-3.8-7-9.6a4 4 0 0 1 7-2.5 4 4 0 0 1 7 2.5C19 16.2 12 20 12 20Z"/><path d="M8.5 12.5h.01M15.5 12.5h.01"/></svg>
             </div>
-        </section>
-
-        <section class="py-16 bg-white border-t border-gray-100">
-            <div class="container mx-auto px-4">
-                <h2 class="text-3xl font-bold mb-8">Explore Puppies by Location</h2>
-                <div class="swiper locationSwiper">
-                    <div class="swiper-wrapper">
-                        <div class="swiper-slide text-center bg-gray-50 rounded-xl p-4 border border-gray-200">
-                            <img src="https://res.cloudinary.com/drykz8auv/image/upload/v1737400060/11_fc861fa577.jpg"
-                                class="w-12 h-12 rounded-full mx-auto object-cover mb-2">
-                            <h5 class="font-medium">Delhi NCR</h5>
-                        </div>
-                        <div class="swiper-slide text-center bg-gray-50 rounded-xl p-4 border border-gray-200">
-                            <img src="https://res.cloudinary.com/drykz8auv/image/upload/v1737399997/Mumbai_Aug_2018_43397784544_1_f50d5285be.webp"
-                                class="w-12 h-12 rounded-full mx-auto object-cover mb-2">
-                            <h5 class="font-medium">Mumbai</h5>
-                        </div>
-                        <div class="swiper-slide text-center bg-gray-50 rounded-xl p-4 border border-gray-200">
-                            <img src="https://res.cloudinary.com/drykz8auv/image/upload/v1737399785/Getty_Images_536116268_5b5d74e846e0fb0050adcf3b_18e04f4b7c.jpg"
-                                class="w-12 h-12 rounded-full mx-auto object-cover mb-2">
-                            <h5 class="font-medium">Bangalore</h5>
-                        </div>
-                        <div class="swiper-slide text-center bg-gray-50 rounded-xl p-4 border border-gray-200">
-                            <img src="https://res.cloudinary.com/drykz8auv/image/upload/v1737399922/places_to_visit_e1e402f20a.jpg"
-                                class="w-12 h-12 rounded-full mx-auto object-cover mb-2">
-                            <h5 class="font-medium">Hyderabad</h5>
-                        </div>
-                        <div class="swiper-slide text-center bg-gray-50 rounded-xl p-4 border border-gray-200">
-                            <img src="https://res.cloudinary.com/drykz8auv/image/upload/v1737400132/hotel_facade_7eda8291e2.jpg"
-                                class="w-12 h-12 rounded-full mx-auto object-cover mb-2">
-                            <h5 class="font-medium">Pune</h5>
-                        </div>
-                        <div class="swiper-slide text-center bg-gray-50 rounded-xl p-4 border border-gray-200">
-                            <img src="https://res.cloudinary.com/drykz8auv/image/upload/v1737399849/places_vist_in_Chennai_600_77a38be9b3.jpg"
-                                class="w-12 h-12 rounded-full mx-auto object-cover mb-2">
-                            <h5 class="font-medium">Chennai</h5>
-                        </div>
-                    </div>
-                </div>
+            <div>
+              <h3>Looking for a particular breed?</h3>
+              <p>Share what you have in mind. We’ll help you understand the next steps and what details to ask about.</p>
             </div>
-        </section>
+            <a class="button button--light" href="https://wa.me/917057190606?text=Hi%20GetYourPuppy%2C%20I%20am%20looking%20for%20a%20puppy">
+              Ask us on WhatsApp
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </section>
 
-        <section class="py-16 bg-white">
-            <div class="container mx-auto px-4 max-w-4xl">
-                <h2 class="text-3xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
-                <div class="space-y-4">
-                    <div class="border rounded-lg p-4 cursor-pointer hover:bg-gray-50"
-                        onclick="this.querySelector('.ans').classList.toggle('hidden')">
-                        <div class="flex justify-between font-bold">Where can I find puppies near me? <span>+</span>
-                        </div>
-                        <div class="ans hidden mt-2 text-gray-600 text-sm">You can find puppies and dogs for sale near
-                            you through our platform, Get Puppy. We offer a wide variety of breeds in major cities.
-                        </div>
-                    </div>
-                    <div class="border rounded-lg p-4 cursor-pointer hover:bg-gray-50"
-                        onclick="this.querySelector('.ans').classList.toggle('hidden')">
-                        <div class="flex justify-between font-bold">Are the puppies vaccinated? <span>+</span></div>
-                        <div class="ans hidden mt-2 text-gray-600 text-sm">Yes, all puppies listed on our platform come
-                            with vaccination records and a health certificate.</div>
-                    </div>
-                    <div class="border rounded-lg p-4 cursor-pointer hover:bg-gray-50"
-                        onclick="this.querySelector('.ans').classList.toggle('hidden')">
-                        <div class="flex justify-between font-bold">Do you offer delivery? <span>+</span></div>
-                        <div class="ans hidden mt-2 text-gray-600 text-sm">Yes, we provide safe and secure pet
-                            transportation services across India.</div>
-                    </div>
-                </div>
+      <section class="section-pad" id="why-us">
+        <div class="container why-grid">
+          <div>
+            <p class="eyebrow">Why GetYourPuppy</p>
+            <h2 class="section-heading">Because the way you begin matters.</h2>
+            <p class="section-copy">The right match is about more than a first impression. It’s about learning what a puppy needs and choosing with care for the years ahead.</p>
+            <div class="why-list">
+              <div class="why-item">
+                <div class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v12H7l-3 3V5Z"/><path d="M8 9h8M8 13h5"/></svg></div>
+                <div><h3>Space to ask</h3><p>Bring your questions, big or small, and take the time you need to feel informed.</p></div>
+              </div>
+              <div class="why-item">
+                <div class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-4Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></div>
+                <div><h3>Wellbeing in focus</h3><p>Know what health and care information to discuss before making a decision.</p></div>
+              </div>
+              <div class="why-item">
+                <div class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h18M12 3v18"/><circle cx="12" cy="12" r="9"/></svg></div>
+                <div><h3>A match for your real life</h3><p>Think about home, time, activity and the everyday care a puppy will need.</p></div>
+              </div>
             </div>
-        </section>
+          </div>
+          <div class="why-visual" aria-label="Warm illustration background">
+            <div class="why-visual-card">
+              <span>Good to remember</span>
+              <p>A puppy isn’t just for the hello. It’s for every day after.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-pad steps" id="how-it-works">
+        <div class="container">
+          <p class="eyebrow">Your journey, one step at a time</p>
+          <h2 class="section-heading">A little less scrolling. A lot more clarity.</h2>
+          <p class="section-copy">There’s no need to have everything figured out before you begin. Start with what you know, and go from there.</p>
+          <div class="steps-grid">
+            <article class="step-card">
+              <span class="step-number">01</span>
+              <h3>Tell us what you’re dreaming of</h3>
+              <p>Share your preferred breed, your lifestyle, and any questions on your mind.</p>
+            </article>
+            <article class="step-card">
+              <span class="step-number">02</span>
+              <h3>Explore with care</h3>
+              <p>Talk through breed needs, puppy health information and what to confirm before deciding.</p>
+            </article>
+            <article class="step-card">
+              <span class="step-number">03</span>
+              <h3>Choose when you’re ready</h3>
+              <p>Take the next step only when you have the information and confidence you need.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="numbers" aria-labelledby="good-decisions-title">
+        <div class="container">
+          <div class="numbers-head">
+            <h2 class="section-heading" id="good-decisions-title">Good decisions take more than a scroll.</h2>
+            <p>We’d rather help you focus on the things that make a real difference to a puppy’s future.</p>
+          </div>
+          <div class="number-grid">
+            <div class="number-item"><strong>01</strong><span>Know the puppy’s health history</span></div>
+            <div class="number-item"><strong>02</strong><span>Ask about care, routine and temperament</span></div>
+            <div class="number-item"><strong>03</strong><span>Make a choice that fits your life</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-pad story" id="happy-homes">
+        <div class="container">
+          <div class="story-panel">
+            <div>
+              <span class="story-kicker">For all the days ahead</span>
+              <h2 class="story-title">The best hello is just the beginning.</h2>
+            </div>
+            <p class="story-quote">“A good match isn’t a story we tell for you. It’s the one you’ll write together — <span>one walk, one nap, one happy hello at a time.</span>”</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-pad" id="health">
+        <div class="container health-grid">
+          <div>
+            <p class="eyebrow">A healthy start</p>
+            <h2 class="section-heading">Ask for the details that matter.</h2>
+            <p class="section-copy">Every puppy is different. Before you make a decision, review the records available for that puppy and speak with a qualified veterinarian about their care.</p>
+            <p class="section-copy">We believe clear questions are part of caring well. Here are a few to keep close.</p>
+          </div>
+          <div class="health-card">
+            <h3>Your puppy-health conversation</h3>
+            <p>Ask the breeder or seller to walk you through:</p>
+            <ul class="health-checks">
+              <li><span class="check" aria-hidden="true">✓</span><span>Vaccination, deworming and veterinary records</span></li>
+              <li><span class="check" aria-hidden="true">✓</span><span>Current diet, daily routine and socialisation</span></li>
+              <li><span class="check" aria-hidden="true">✓</span><span>Health history of the puppy’s parents, where available</span></li>
+              <li><span class="check" aria-hidden="true">✓</span><span>Who to contact if you have questions after bringing your puppy home</span></li>
+            </ul>
+            <p class="health-note">Health documents and care arrangements can vary. Confirm the details for the individual puppy and consult your veterinarian.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-pad breeders" id="breeders">
+        <div class="container breeder-grid">
+          <div>
+            <p class="eyebrow">For responsible breeders</p>
+            <h2 class="section-heading">Good beginnings are a team effort.</h2>
+            <p class="section-copy">If you’re a breeder who puts puppy wellbeing first, we’d be glad to hear about your approach. Start a conversation with us and share how you care for your dogs and litters.</p>
+          </div>
+          <aside class="breeder-aside">
+            <h3>Let’s start with the right questions.</h3>
+            <p>Tell us about your breeding practices, the care you provide, and the information you make available to future puppy parents. We’ll take it from there, together.</p>
+            <a class="button button--outline" href="https://wa.me/917057190606?text=Hi%20GetYourPuppy%2C%20I%20am%20a%20breeder%20and%20would%20like%20to%20connect">
+              Get in touch
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section-pad journal" id="guides">
+        <div class="container">
+          <div class="section-top">
+            <div>
+              <p class="eyebrow">The puppy-parent notebook</p>
+              <h2 class="section-heading">A few good things to know before the big hello.</h2>
+            </div>
+            <p class="section-copy">A little reading now can make those first weeks feel more familiar.</p>
+          </div>
+          <div class="journal-grid">
+            <article class="journal-card">
+              <span class="journal-type">Breed basics</span>
+              <h3>Choosing a breed that suits your everyday life</h3>
+              <p>Think about energy, grooming, space and the time you can give to training and play.</p>
+              <a href="#breeds">Explore breed starting points <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="journal-card">
+              <span class="journal-type">Before you decide</span>
+              <h3>Questions to ask about a puppy’s health</h3>
+              <p>Understand which records to request and when to bring your veterinarian into the conversation.</p>
+              <a href="#health">See the health checklist <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="journal-card">
+              <span class="journal-type">Getting ready</span>
+              <h3>Making your home puppy-ready</h3>
+              <p>Start thinking about a safe space, a daily routine and the basics your new companion will need.</p>
+              <a href="#faq">Read common questions <span aria-hidden="true">→</span></a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-pad" id="faq">
+        <div class="container faq-grid">
+          <div>
+            <p class="eyebrow">A few helpful answers</p>
+            <h2 class="section-heading">Questions before the tail wags?</h2>
+            <p class="section-copy">It’s completely normal to have questions. If you need more detail, just start a conversation.</p>
+            <p class="faq-help">Still wondering about something? <a href="https://wa.me/917057190606?text=Hi%20GetYourPuppy%2C%20I%20have%20a%20question">Ask us on WhatsApp</a>.</p>
+          </div>
+          <div class="faq-list">
+            <details>
+              <summary>How do I choose the right breed for me?</summary>
+              <p>Think about your routine, home, activity level, grooming preferences and the time you can commit to training. A breed’s general traits are a starting point; each puppy has an individual personality and needs.</p>
+            </details>
+            <details>
+              <summary>Are puppies currently available?</summary>
+              <p>We only share current availability when details are confirmed. Message us with the breed you’re interested in and we can discuss what to check next.</p>
+            </details>
+            <details>
+              <summary>What health information should I ask to see?</summary>
+              <p>Ask for the puppy’s vaccination, deworming and veterinary records, plus any available health history. Review the documents with a veterinarian before making your decision.</p>
+            </details>
+            <details>
+              <summary>Can you help me understand the next steps?</summary>
+              <p>Yes, you can contact us to talk through your questions and what information to request. Confirm availability, costs, arrangements and any terms directly before making a commitment.</p>
+            </details>
+            <details>
+              <summary>Do you arrange delivery or offer a health guarantee?</summary>
+              <p>These details can depend on the individual puppy and arrangement. Please ask us directly and get all health, travel and purchase terms in writing before proceeding.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact" id="contact">
+        <div class="container contact-grid">
+          <div class="contact-copy">
+            <p class="eyebrow">Your next chapter starts here</p>
+            <h2 class="section-heading">Tell us who you’re hoping to meet.</h2>
+            <p class="section-copy">A breed you love, a question you’ve been meaning to ask, or just a first hello — send us a note and we’ll continue the conversation on WhatsApp.</p>
+            <a class="contact-link" href="tel:+917057190606">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.2-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.8 2.1Z"/></svg>
+              +91 70571 90606
+            </a>
+          </div>
+          <form class="enquiry-form" id="enquiry-form">
+            <div class="form-row">
+              <div class="form-field">
+                <label for="visitor-name">Your name</label>
+                <input id="visitor-name" name="name" type="text" autocomplete="name" placeholder="How should we address you?" required>
+              </div>
+              <div class="form-field">
+                <label for="breed-interest">Breed you’re curious about</label>
+                <select id="breed-interest" name="breed">
+                  <option value="">I’m still exploring</option>
+                  <option>Labrador Retriever</option>
+                  <option>Golden Retriever</option>
+                  <option>Beagle</option>
+                  <option>German Shepherd</option>
+                  <option>Shih Tzu</option>
+                  <option>Pomeranian</option>
+                  <option>Indie dog</option>
+                  <option>Another breed</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="visitor-message">What would you like to know?</label>
+              <textarea id="visitor-message" name="message" placeholder="Share a question or tell us a little about what you’re looking for."></textarea>
+            </div>
+            <p class="form-note">This opens WhatsApp with your message ready to review. It won’t be sent until you choose to send it there.</p>
+            <button class="button" type="submit">
+              Continue on WhatsApp
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </form>
+        </div>
+      </section>
     </main>
 
-    <footer class="bg-[#F87315] text-white py-12">
-        <div class="container mx-auto px-4">
-            <div class="grid md:grid-cols-4 gap-8">
-                <div class="col-span-1 md:col-span-1">
-                    <img src="https://goodfurs.in/images/logo-white.png" class="h-12 mb-4 brightness-0 invert">
-                    <p class="text-sm opacity-90">Find Your Perfect Furry Companion in India.</p>
-                    <div class="mt-6 font-bold">
-                        <p>+91 8779692292</p>
-                        <p class="text-sm font-normal">09:00 - 16:00 H</p>
-                    </div>
-                </div>
-                <div>
-                    <h3 class="font-bold text-lg mb-4">Shop by Breed</h3>
-                    <ul class="space-y-2 text-sm opacity-90">
-                        <li><a href="#" class="hover:underline">German Shepherd</a></li>
-                        <li><a href="#" class="hover:underline">Golden Retriever</a></li>
-                        <li><a href="#" class="hover:underline">Shih-Tzu</a></li>
-                        <li><a href="#" class="hover:underline">Siberian Husky</a></li>
-                        <li><a href="#" class="hover:underline">Labrador</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h3 class="font-bold text-lg mb-4">Quick Links</h3>
-                    <ul class="space-y-2 text-sm opacity-90">
-                        <li><a href="#" class="hover:underline">About us</a></li>
-                        <li><a href="#" class="hover:underline">Blogs</a></li>
-                        <li><a href="#" class="hover:underline">How to Sell?</a></li>
-                        <li><a href="#" class="hover:underline">How to Buy?</a></li>
-                    </ul>
-                </div>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="#home" aria-label="GetYourPuppy home">
+              <img class="footer-brand" src="brand/logo-horizontal-white.svg" alt="GetYourPuppy">
+            </a>
+            <p class="footer-intro">A more thoughtful beginning to puppy parenthood. Take your time, ask the questions, and find your kind of wonderful.</p>
+            <div class="footer-contact">
+              <a href="tel:+917057190606">+91 70571 90606</a>
+              <a href="https://wa.me/917057190606?text=Hi%20GetYourPuppy%2C%20I%20am%20looking%20for%20a%20puppy">Chat with us on WhatsApp</a>
             </div>
-            <div
-                class="border-t border-white/20 mt-10 pt-6 flex flex-col md:flex-row justify-between text-sm opacity-80">
-                <p>Copyright © 2026 All rights reserved.</p>
-                <div class="flex gap-4">
-                    <a href="#">Privacy Policy</a>
-                    <a href="#">Terms of Use</a>
-                </div>
-            </div>
+          </div>
+          <div class="footer-col">
+            <h2>Explore</h2>
+            <ul class="footer-links">
+              <li><a href="#about">Our story</a></li>
+              <li><a href="#breeds">Explore breeds</a></li>
+              <li><a href="#puppies">Puppies</a></li>
+              <li><a href="#how-it-works">How it works</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Good to know</h2>
+            <ul class="footer-links">
+              <li><a href="#health">Puppy health questions</a></li>
+              <li><a href="#breeders">For breeders</a></li>
+              <li><a href="#guides">Puppy-parent notebook</a></li>
+              <li><a href="#faq">FAQs</a></li>
+            </ul>
+          </div>
         </div>
+        <div class="footer-bottom">
+          <span>© <span id="current-year">2026</span> GetYourPuppy. Made with care.</span>
+          <span>Every good beginning starts with care.</span>
+        </div>
+      </div>
     </footer>
 
-    <a href="https://wa.me/918779692292" target="_blank"
-        class="fixed bottom-4 right-4 bg-green-500 text-white p-3 rounded-full shadow-lg hover:bg-green-600 transition z-50">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-            <path
-                d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.017-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
-        </svg>
+    <a class="whatsapp-float" href="https://wa.me/917057190606?text=Hi%20GetYourPuppy%2C%20I%20am%20looking%20for%20a%20puppy" aria-label="Chat with GetYourPuppy on WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.85 11.85 0 0 0 12.08 0C5.5 0 .15 5.35.15 11.93c0 2.1.55 4.14 1.6 5.95L.05 24l6.28-1.65a11.9 11.9 0 0 0 5.75 1.47h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.19-3.5-8.41ZM12.09 21.8h-.01c-1.8 0-3.56-.49-5.1-1.42l-.37-.22-3.73.98 1-3.64-.24-.38a9.82 9.82 0 0 1-1.5-5.19c0-5.48 4.46-9.94 9.95-9.94 2.65 0 5.15 1.03 7.02 2.91a9.88 9.88 0 0 1 2.91 7.03c0 5.48-4.46 9.94-9.93 9.94Zm5.45-7.45c-.3-.15-1.77-.87-2.04-.97-.28-.1-.48-.15-.68.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.67-2.08-.18-.3-.02-.46.13-.61.13-.13.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.38-.03-.53-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.68-.51h-.57c-.2 0-.53.08-.8.38-.28.3-1.05 1.02-1.05 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.21 5.1 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.08-.13-.28-.2-.58-.35Z"/></svg>
     </a>
 
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script>
-        // Toggle Mobile Menu
-        function toggleMenu() {
-            document.getElementById('mobileMenu').classList.toggle('active');
+      const menuToggle = document.querySelector(".menu-toggle");
+      const mainNav = document.querySelector("#main-nav");
+
+      menuToggle.addEventListener("click", () => {
+        const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+        menuToggle.setAttribute("aria-expanded", String(!isOpen));
+        menuToggle.setAttribute("aria-label", isOpen ? "Open navigation menu" : "Close navigation menu");
+        mainNav.classList.toggle("is-open", !isOpen);
+      });
+
+      mainNav.addEventListener("click", (event) => {
+        if (event.target instanceof HTMLAnchorElement) {
+          mainNav.classList.remove("is-open");
+          menuToggle.setAttribute("aria-expanded", "false");
+          menuToggle.setAttribute("aria-label", "Open navigation menu");
         }
+      });
 
-        // Initialize Breed Slider
-        new Swiper(".breedSwiper", {
-            slidesPerView: 2,
-            spaceBetween: 20,
-            navigation: {
-                nextEl: ".swiper-next-breed",
-                prevEl: ".swiper-prev-breed",
-            },
-            breakpoints: {
-                640: { slidesPerView: 3 },
-                768: { slidesPerView: 4 },
-                1024: { slidesPerView: 6 },
-            },
-        });
+      document.querySelector("#current-year").textContent = String(new Date().getFullYear());
 
-        // Initialize Location Slider
-        new Swiper(".locationSwiper", {
-            slidesPerView: 2,
-            spaceBetween: 15,
-            breakpoints: {
-                640: { slidesPerView: 4 },
-                768: { slidesPerView: 5 },
-                1024: { slidesPerView: 7 },
-            },
-        });
+      document.querySelector("#enquiry-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const formData = new FormData(event.currentTarget);
+        const name = formData.get("name").trim();
+        const breed = formData.get("breed") || "still exploring";
+        const message = formData.get("message").trim();
+        const text = [
+          `Hi GetYourPuppy, I'm ${name}.`,
+          `I'm interested in: ${breed}.`,
+          message ? `My question: ${message}` : ""
+        ].filter(Boolean).join("\n");
+        window.open(`https://wa.me/917057190606?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+      });
     </script>
-</body>
-
+  </body>
 </html>
